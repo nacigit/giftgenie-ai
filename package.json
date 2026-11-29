@@ -1,0 +1,19 @@
+{
+  "name": "giftgenie-ai",
+  "version": "1.0.0",
+  "description": "GiftGenie: explore how AI can help people find thoughtful, practical gifts. It generates gift ideas based on a recipient's interests and can refine them with follow-up constraints such as a budget.",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1",
+    "start": "vite"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "openai": "^7.65.0"
+  },
+  "devDependencies": {
+    "vite": "^8.4.0"
+  }
+}

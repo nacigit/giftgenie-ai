@@ -49,7 +49,9 @@ export function checkEnvironment() {
   }
 
   if (!process.env.AI_KEY) {
-    throw new Error("Missing AI_KEY. Your API key is not being picked up.");
+    throw new Error(
+      "Missing AI_KEY. Set it in .env.local (or your environment) and restart the Vite server."
+    );
   }
 
   console.log("AI provider URL:", process.env.AI_URL);

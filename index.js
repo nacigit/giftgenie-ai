@@ -43,6 +43,21 @@ async function handleGiftRequest(e) {
   // Set loading state
   setLoading(true);
 
+  messages.push({
+      role: "user",
+      content: userPrompt
+    })
+
+  const response = await openai.chat.completions.create({
+    model: process.env.AI_MODEL,
+    messages
+  })
+
+  console.log(response)
+  const giftSuggestions = response.choices[0].message.content
+
+  outputContent.textContent = giftSuggestions
+
   // Clear loading state
   setLoading(false);
 }

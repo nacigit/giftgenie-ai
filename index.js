@@ -48,18 +48,19 @@ async function handleGiftRequest(e) {
       content: userPrompt
     })
 
-  const response = await openai.chat.completions.create({
-    model: process.env.AI_MODEL,
-    messages
-  })
+  try {
+    const response = await openai.chat.completions.create({
+      model: process.env.AI_MODEL,
+      messages
+    })
+  } catch (error) {
+    console.error("Error generating gift suggestions:", error);
+    outputContent.textContent = "Sorry, I cant acces what I need right now. Please try again.";
+  } finally {
+    // Clear loading state
+    setLoading(false);
+  }
 
-  console.log(response)
-  const giftSuggestions = response.choices[0].message.content
-
-  outputContent.textContent = giftSuggestions
-
-  // Clear loading state
-  setLoading(false);
 }
 
 start();
